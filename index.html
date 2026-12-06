@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="滑舌練習帳">
+<meta name="description" content="滑舌を良くするための4週間トレーニングプログラムと練習ツール。母音法・五十音拍読み・早口言葉・外郎売・録音ペース測定。">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>滑舌練習帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a personal practice notebook for the voice
+   IDEA 和紙と墨、朱の判子、口の中の地図
+   COLOUR paper white / sumi black ground, vermilion accent, bamboo green for OK
+   TYPE Zen Kaku Gothic New 900 + Noto Sans JP
+   LAYOUT sumi title band, sticky pacer + tabs, one tool per panel */
+:root{color-scheme:light dark;--bg:light-dark(#fffdfb,#14110f);--ink:light-dark(#1a1412,#f4efe9);--mute:light-dark(#6d5f57,#b3a69c);--line:light-dark(#e8e0d8,#38302b);--panel:light-dark(#f8f3ed,#1e1a17);--sumi:#1a1412;--sumi2:#2a211d;--paper:#f3ebe0;--acc:#e2402f;--acc2:#b8301f;--ok:light-dark(#1d7a4b,#4fd08a);--ng:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sumi);z-index:11}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:-.02em;line-height:1.15}
+.hero{background:var(--sumi);color:var(--paper);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:20px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;margin:0}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:900 28px/1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.stats span{font-size:13px;opacity:.8}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--sumi2);color:var(--paper)}
+.mbar{display:flex;align-items:center;gap:10px;padding-block:8px;flex-wrap:wrap}
+.mbar .bpm{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.mbar small{font-size:13px;opacity:.75}
+.dots{display:flex;gap:6px;margin-left:2px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#574a43;transition:background .05s}
+.dots i.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.rmini{margin-left:auto;font-size:14px;white-space:nowrap;opacity:.9}
+.rmini b{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:transparent;color:var(--paper);border:0;border-radius:999px;padding:8px 14px;font:500 15px "Noto Sans JP",sans-serif;opacity:.75;cursor:pointer;min-height:40px}
+.tabs button:hover{opacity:1;background:#ffffff14}
+.tabs button.cur{background:var(--paper);color:var(--sumi);opacity:1;font-weight:700}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:inherit;font-size:19px;cursor:pointer;display:grid;place-items:center;flex:none}
+.ib.play{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding-block:26px 72px}
+section[hidden]{display:none}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin:0 0 6px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+h4{font-size:15px;font-weight:700;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+button,select,input,textarea{font-family:inherit;font-size:16px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:42px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--acc);color:#fff}
+.tag.g{background:var(--ok)}
+.tag.q{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.mono{font-variant-numeric:tabular-nums}
+/* today */
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step.cur{background:light-dark(#fff6f4,#2a1a17);margin-inline:-18px;padding-inline:18px;border-radius:10px}
+.step .no{width:30px;height:30px;border-radius:50%;background:var(--sumi);color:var(--paper);display:grid;place-items:center;font:700 14px/1 "Noto Sans JP";flex:none}
+.step.done .no{background:var(--ok)}
+.step .bd{flex:1}
+.step .bd p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.step .sec{font:900 20px/1 "Zen Kaku Gothic New";white-space:nowrap}
+.bigtime{font:900 clamp(54px,14vw,96px)/1 "Zen Kaku Gothic New";font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+/* gojuon */
+.gtable{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:460px}
+.gtable button{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:700 clamp(18px,5vw,24px)/1 "Zen Kaku Gothic New";cursor:pointer}
+.gtable button.on{background:var(--acc);color:#fff;border-color:var(--acc);transform:scale(1.06)}
+.gtable button.nul{opacity:.25}
+.rowsel{display:flex;gap:6px;flex-wrap:wrap}
+.rowsel button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px;font-weight:700}
+.rowsel button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rowsel button.weak{border-color:var(--acc);color:var(--acc)}
+.rowsel button.cur.weak{background:var(--acc);color:#fff}
+/* vowel tool */
+.vout{font:900 clamp(22px,6vw,34px)/1.5 "Zen Kaku Gothic New";letter-spacing:.08em;word-break:break-all}
+.vout small{font:400 14px/1 "Noto Sans JP";color:var(--mute);display:block;margin-bottom:8px;letter-spacing:0}
+/* twister */
+.tw{font:900 clamp(24px,6.5vw,40px)/1.45 "Zen Kaku Gothic New";margin:10px 0 4px;word-break:auto-phrase}
+.twk{color:var(--mute);font-size:15px;margin:0 0 14px}
+.dots3{display:flex;gap:7px}
+.dots3 i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.dots3 i.on{background:var(--ok);border-color:var(--ok)}
+/* uiro */
+.uiro p{font-size:clamp(17px,2.4vw,20px);line-height:2;margin:0}
+.uiro .seg{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 16px;cursor:pointer}
+.uiro .seg.cur{border-color:var(--acc)}
+.uiro .seg.done{opacity:.45}
+.uiro .seg b{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:4px}
+/* log */
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:13px;height:13px;border-radius:3px;background:var(--line)}
+.heat i.l1{background:light-dark(#f6b8ae,#6a2b20)}
+.heat i.l2{background:light-dark(#ea7a68,#a3321f)}
+.heat i.l3{background:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+ul.tips{margin:0;padding-left:1.2em}
+ul.tips li{margin:5px 0}
+footer{color:var(--mute);font-size:13px;padding-block:24px;border-top:1px solid var(--line)}
+@media(max-width:600px){.hero .wrap{align-items:start}.stats{gap:18px}.stats b{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="hero in">
+  <div class="wrap">
+    <h1>滑舌<em>練習帳</em></h1>
+    <div class="stats">
+      <div><b id="sStreak">0日</b><span>連続</span></div>
+      <div><b id="sTotal">0分</b><span>累計</span></div>
+      <div><b id="sWeek">第1週</b><span>プログラム</span></div>
+      <div><b id="sTw">0</b><span>早口クリア</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="top in">
+  <div class="wrap">
+    <div class="mbar">
+      <button class="ib play" id="pcBtn" title="ペーサー再生/停止">▶</button>
+      <button class="ib" id="pcDn">−</button><span class="bpm mono" id="pcBpm">80</span><button class="ib" id="pcUp">+</button>
+      <small>拍/分</small>
+      <div class="dots" id="pcDots"><i></i><i></i><i></i><i></i></div>
+      <span class="rmini">今日 <b id="todayMin">0</b> 分</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-t="today" class="cur">今日のメニュー</button>
+      <button data-t="warm">ウォームアップ</button>
+      <button data-t="gojuon">五十音</button>
+      <button data-t="vowel">母音法</button>
+      <button data-t="tw">早口言葉</button>
+      <button data-t="uiro">外郎売</button>
+      <button data-t="rec">録音・ペース</button>
+      <button data-t="log">記録と弱点</button>
+      <button data-t="how">やり方</button>
+    </nav>
+  </div>
+</div>
+
+<main class="in"><div class="wrap">
+
+<section id="today">
+  <h2>今日のメニュー</h2>
+  <p class="lead">1日10分・7ステップ。上から順に、タイマーに合わせて声を出すだけ。<b id="weekTitle"></b></p>
+  <div class="card" style="text-align:center">
+    <div class="bigtime mono" id="tTime">1:00</div>
+    <div id="tName" style="font-weight:700;margin:2px 0 10px">顔と舌のストレッチ</div>
+    <div class="bar" style="max-width:520px;margin:0 auto 14px"><i id="tBar" style="width:0"></i></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn acc" id="tStart">スタート</button>
+      <button class="btn gh" id="tSkip">次へ</button>
+      <button class="btn gh" id="tReset">やり直す</button>
+    </div>
+  </div>
+  <div class="card" id="steps"></div>
+  <div class="row"><button class="btn" id="tDone">今日の練習を記録する</button><span id="tDoneMsg" style="color:var(--mute);font-size:14px"></span></div>
+</section>
+
+<section id="warm" hidden>
+  <h2>ウォームアップ</h2>
+  <p class="lead">舌と口は筋肉。寝ている状態で早口言葉をやっても回らないので、先に起こす。各30〜60秒、鏡を見ながら。</p>
+  <div class="grid" id="warmGrid"></div>
+</section>
+
+<section id="gojuon" hidden>
+  <h2>五十音・行別</h2>
+  <p class="lead">行を選び、ペーサーの拍に合わせて1音ずつ。口の形と舌の位置を確かめながら、速さより正確さを優先する。</p>
+  <div class="card">
+    <h4>行を選ぶ（赤枠＝自分の弱点に登録済み）</h4>
+    <div class="rowsel" id="rowSel"></div>
+    <div class="row" style="margin:14px 0 10px">
+      <button class="btn acc" id="gRun">拍読みスタート</button>
+      <button class="btn gh" id="gMode">表示：清音</button>
+      <span style="color:var(--mute);font-size:14px">上のバーでBPM調整（目安 60→120）</span>
+    </div>
+    <div class="gtable" id="gTable"></div>
+  </div>
+  <div class="card" id="gHint"></div>
+</section>
+
+<section id="vowel" hidden>
+  <h2>母音法</h2>
+  <p class="lead">文を母音だけに分解して言う練習。口の開きが整い、言葉のアゴの動きが安定する。かな（ひらがな・カタカナ）で入力すると母音に変換します。① 母音だけで3回 → ② 元の文をゆっくり1回 → ③ 普通の速さで1回。</p>
+  <div class="card">
+    <textarea id="vIn" rows="3" placeholder="れいぶんをかなでにゅうりょく">きょうはあめがふるでしょう</textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn acc" id="vGo">母音に変換</button>
+      <select id="vPre"></select>
+    </div>
+  </div>
+  <div class="card"><div class="vout" id="vOut"><small>母音</small>おうああえああううえおう</div></div>
+  <div class="card">
+    <h4>母音の口の形</h4>
+    <ul class="tips">
+      <li><b>あ</b> 指2本分ほど縦に開く。開きすぎるとアゴに力が入り、かえって回らない。</li>
+      <li><b>い</b> 横に引く。舌の両脇を上の奥歯に軽く触れさせる。</li>
+      <li><b>う</b> 唇を前に丸く突き出す。アゴは下げない。</li>
+      <li><b>え</b> 「あ」より狭く、舌の中央を少し持ち上げる。</li>
+      <li><b>お</b> 「う」より広く丸める。喉を開ける感覚。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="tw" hidden>
+  <h2>早口言葉</h2>
+  <p class="lead">まず「言い切れる速さ」で3回。3回連続でつまずかなければクリア。噛んだらカウントは0に戻し、速さを落とす。</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:6px">
+      <select id="twLv"><option value="0">すべての難易度</option><option value="1">初級</option><option value="2">中級</option><option value="3">上級</option></select>
+      <select id="twTag"><option value="">すべての音</option></select>
+      <label class="row" style="gap:5px;font-size:14px;color:var(--mute)"><input type="checkbox" id="twWeak"> 弱点の行だけ</label>
+    </div>
+    <div class="tw" id="twText">—</div>
+    <p class="twk" id="twKana"></p>
+    <div class="row">
+      <button class="btn acc" id="twOk">言えた</button>
+      <button class="btn gh" id="twNg">噛んだ</button>
+      <button class="btn gh" id="twNext">別のお題</button>
+      <div class="dots3" id="twDots"><i></i><i></i><i></i></div>
+      <span id="twMsg" style="font-size:14px;color:var(--mute)"></span>
+    </div>
+  </div>
+  <div class="card"><h4>残りのお題 <span id="twCount" class="tag q"></span></h4><div id="twList" style="font-size:14px;line-height:2"></div></div>
+</section>
+
+<section id="uiro" hidden>
+  <h2>外郎売（ういろううり）</h2>
+  <p class="lead">歌舞伎十八番の口上。声優・アナウンサーの滑舌教材の定番で、江戸期の作なので自由に使える。段ごとにタップして、1段ずつ読み上げる。最後の「あわや喉…」からが本番。</p>
+  <div class="card uiro" id="uiroBox"></div>
+  <div class="row"><button class="btn gh" id="uiroReset">チェックをリセット</button><span style="color:var(--mute);font-size:14px">※広く流布している本文を抜粋・段落整理したもの</span></div>
+</section>
+
+<section id="rec" hidden>
+  <h2>録音とペース測定</h2>
+  <p class="lead">自分の滑舌は自分の耳では分からない。録って聞くのが一番速い。読み終わりに停止すると、1分あたりの文字数が出ます。アナウンサーの読みの目安は <b>300〜350字/分</b>。滑舌が崩れる人は速すぎることが多いので、まず280字/分で正確に。</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:12px"><select id="rcPre"></select><span class="tag q" id="rcLen"></span></div>
+    <p id="rcText" style="font-size:clamp(17px,2.4vw,20px);line-height:2"></p>
+    <div class="row">
+      <button class="btn acc" id="rcBtn">録音開始</button>
+      <span class="bigtime mono" id="rcTime" style="font-size:34px">0.0</span>
+      <span id="rcRes" style="font-weight:700"></span>
+    </div>
+    <audio id="rcAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+    <p id="rcErr" style="color:var(--ng);font-size:14px"></p>
+  </div>
+  <div class="card">
+    <h4>聞き返すときのチェックポイント</h4>
+    <ul class="tips">
+      <li>語尾が落ちて消えていないか（最後の母音まで出す）</li>
+      <li>サ行が息漏れしていないか／タ行・ラ行がもつれていないか</li>
+      <li>「ん」で口が閉じきって次の音が遅れていないか</li>
+      <li>息継ぎの位置が意味の切れ目と合っているか</li>
+      <li>全体が速すぎないか（上の字/分を見る）</li>
+    </ul>
+  </div>
+</section>
+
+<section id="log" hidden>
+  <h2>記録と弱点</h2>
+  <div class="card">
+    <h4>練習カレンダー（直近12週）</h4>
+    <div class="heat" id="heat"></div>
+    <p style="color:var(--mute);font-size:13px;margin:8px 0 0">色が濃い日＝長く練習した日。連続日数 <b id="sStreak2">0</b> 日。</p>
+  </div>
+  <div class="card">
+    <h4>弱点チェック</h4>
+    <p style="color:var(--mute);font-size:14px;margin:0 0 10px">苦手な行をタップして登録。今日のメニューと早口言葉が自動でその行中心になります。</p>
+    <div class="rowsel" id="weakSel"></div>
+  </div>
+  <div class="card">
+    <h4>セルフ診断</h4>
+    <p style="color:var(--mute);font-size:14px;margin:0 0 8px">当てはまるものを選ぶと、鍛えるべき行の見当がつきます。</p>
+    <div id="diagBox"></div>
+    <p id="diagRes" style="font-weight:700"></p>
+  </div>
+  <div class="card">
+    <h4>履歴</h4>
+    <table><thead><tr><th>日付</th><th>分</th><th>ステップ</th><th>早口クリア</th></tr></thead><tbody id="hist"></tbody></table>
+  </div>
+  <div class="row">
+    <button class="btn gh" id="exp">データを書き出す</button>
+    <button class="btn gh" id="imp">読み込む</button>
+    <button class="btn gh" id="clr" style="color:var(--ng)">全消去</button>
+  </div>
+</section>
+
+<section id="how" hidden>
+  <h2>やり方と考え方</h2>
+  <div class="card">
+    <h3 style="margin-top:0">滑舌が悪くなる4つの原因</h3>
+    <ul class="tips">
+      <li><b>速すぎる</b>／噛む・つっかえる人の大半はこれ。正確に言える速さまで落とすのが最初の一手。</li>
+      <li><b>口と舌の筋力不足</b>／舌筋・口輪筋が動かないと子音が立たない。ストレッチと体操で起こす。</li>
+      <li><b>母音が崩れている</b>／口の開きが足りず、全部が同じ形になる。母音法で整える。</li>
+      <li><b>苦手な音の決まった取りこぼし</b>／ラ行・サ行・拗音など。自分の弱点を特定して集中練習する。</li>
+    </ul>
+    <h3>4週間の進め方</h3>
+    <table><tbody id="progTbl"></tbody></table>
+    <h3>続けるコツ</h3>
+    <ul class="tips">
+      <li>1回10分 × 毎日。週1回の30分より効く。</li>
+      <li>必ず声を出す。黙読では筋肉は動かない。</li>
+      <li>鏡を見る。口が実際に動いていないことに気づけるのが大きい。</li>
+      <li>週1回は録音して聞き返す。変化は耳でしか確認できない。</li>
+      <li>喉が痛いときは休む。張り上げる練習ではない。</li>
+    </ul>
+    <h3>参考にした記事</h3>
+    <ul class="tips">
+      <li><a href="https://utaten.com/karaoke/technique/speaking-smoothly/">1日6分で滑舌を良くする方法（UtaTen）</a> — 母音法、ぶくぶく体操</li>
+      <li><a href="https://atmarkit.itmedia.co.jp/ait/articles/1410/16/news010.html">早口言葉で滑舌を鍛える（@IT／アナウンサー監修）</a></li>
+      <li><a href="https://www.softbank.jp/sbnews/entry/20230612_02">話し方のプロに聞く滑舌トレーニング（SoftBank News）</a> — 舌のウォームアップ、顔のストレッチ</li>
+      <li><a href="https://gendai.media/articles/-/34376">滑舌を良くする技術（現代ビジネス）</a> — 苦手な音の特定、口の形と舌の位置</li>
+    </ul>
+  </div>
+  <footer>個人練習用。データはこの端末のブラウザ内（localStorage）にのみ保存されます。</footer>
+</section>
+
+</div></main>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const KEY='katsuzetsu1';
+let S={days:{},weak:[],tw:{},uiro:[],start:today(),bpm:80,week:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const day=d=>S.days[d||today()]||(S.days[d||today()]={sec:0,steps:[],tw:0});
+
+/* ---------- データ ---------- */
+const ROWS={
+ 'ア行':['あ','い','う','え','お'],'カ行':['か','き','く','け','こ'],'サ行':['さ','し','す','せ','そ'],
+ 'タ行':['た','ち','つ','て','と'],'ナ行':['な','に','ぬ','ね','の'],'ハ行':['は','ひ','ふ','へ','ほ'],
+ 'マ行':['ま','み','む','め','も'],'ヤ行':['や','','ゆ','','よ'],'ラ行':['ら','り','る','れ','ろ'],
+ 'ワ行':['わ','','','','を'],'ガ行':['が','ぎ','ぐ','げ','ご'],'ザ行':['ざ','じ','ず','ぜ','ぞ'],
+ 'ダ行':['だ','ぢ','づ','で','ど'],'バ行':['ば','び','ぶ','べ','ぼ'],'パ行':['ぱ','ぴ','ぷ','ぺ','ぽ'],
+ 'キャ行':['きゃ','','きゅ','','きょ'],'シャ行':['しゃ','','しゅ','','しょ'],'チャ行':['ちゃ','','ちゅ','','ちょ'],
+ 'ニャ行':['にゃ','','にゅ','','にょ'],'ヒャ行':['ひゃ','','ひゅ','','ひょ'],'ミャ行':['みゃ','','みゅ','','みょ'],
+ 'リャ行':['りゃ','','りゅ','','りょ'],'ギャ行':['ぎゃ','','ぎゅ','','ぎょ'],'ジャ行':['じゃ','','じゅ','','じょ'],
+ 'ビャ行':['びゃ','','びゅ','','びょ'],'ピャ行':['ぴゃ','','ぴゅ','','ぴょ']
+};
+const ROWHINT={
+ 'ア行':'母音そのもの。口の形だけで区別する。アゴを開きすぎない。',
+ 'カ行':'舌の奥を上あご（軟口蓋）に当てて離す。喉で詰めずに、破裂を軽く。',
+ 'サ行':'舌先を下の歯の裏に寄せ、細い息の通り道を作る。「し」だけ舌が後ろに下がるので要注意。',
+ 'タ行':'舌先を上の歯の裏に当てて弾く。当てる位置が奥に入るとこもる。ラ行との混同が起きやすい。',
+ 'ナ行':'タ行と同じ位置で、息を鼻に抜く。鼻が詰まっていると出ない。',
+ 'ハ行':'口の形は母音のまま、息だけを出す。「ふ」は唇を丸めすぎない。息を使いすぎると後半で足りなくなる。',
+ 'マ行':'唇を閉じて開く。口輪筋が弱いと閉じが浅く、バ行と区別がつかなくなる。',
+ 'ヤ行':'「い」から母音へ素早く滑らせる。舌が遅れると二重母音に聞こえる。',
+ 'ラ行':'日本語で最も崩れやすい行。舌先を上の歯の裏で1回だけ軽く弾く。巻きすぎ・長すぎはダ行になる。',
+ 'ワ行':'「う」から滑らせる。唇の丸めを作ってから母音へ。',
+ 'ガ行':'カ行の有声。語中では鼻濁音（ガ→ンガ）にすると柔らかく聞こえる。',
+ 'ザ行':'サ行の有声。「じ」がダ行寄りになりやすい。摩擦を保ったまま声を乗せる。',
+ 'ダ行':'タ行の有声。ラ行と当てる強さで区別する。',
+ 'バ行':'マ行と同じ唇だが、息を鼻に抜かない。唇の破裂をはっきり。',
+ 'パ行':'唇の破裂だけ。一番口の力が要る行。「パタカラ」体操の基礎。',
+ 'キャ行':'拗音。子音＋「い」の構えから母音へ一気に。2音に割れないこと。',
+ 'シャ行':'舌の面を広く上あごに近づける。サ行より舌が後ろ。',
+ 'チャ行':'破裂と摩擦の複合音。舌先の離し方が雑だとつぶれる。',
+ 'ニャ行':'ナ行の拗音。鼻に抜きながら舌を滑らせる。',
+ 'ヒャ行':'息だけで作る拗音。息が足りないと音にならない。',
+ 'ミャ行':'唇を閉じてから滑らせる。口輪筋が要る。',
+ 'リャ行':'ラ行＋拗音で最難関のひとつ。「りゃりゅりょ」をゆっくり分解して。',
+ 'ギャ行':'キャ行の有声。喉に力が入りやすい。',
+ 'ジャ行':'シャ行の有声。「じゃじゅじょ」と「ぢゃぢゅぢょ」は同音。',
+ 'ビャ行':'唇＋拗音。使用頻度は低いが口の連動の練習になる。',
+ 'ピャ行':'唇の破裂＋拗音。口の反応速度が上がる。'
+};
+const MAIN=['ア行','カ行','サ行','タ行','ナ行','ハ行','マ行','ヤ行','ラ行','ワ行','ガ行','ザ行','ダ行','バ行','パ行'];
+const YOU=['キャ行','シャ行','チャ行','ニャ行','ヒャ行','ミャ行','リャ行','ギャ行','ジャ行','ビャ行','ピャ行'];
+
+const WARM=[
+ ['顔のギュッ⇔パッ体操','60秒','目と口をギュッと固く閉じて5秒、パッと大きく開いて5秒。顔の血流を上げてから口を動かすと効きが変わる。6往復。'],
+ ['ぶくぶく体操','60秒','口を閉じて頬を空気でふくらませる→へこませる。左右の頬に空気を寄せて行き来させる。各10回。'],
+ ['舌回し','60秒','口を閉じ、舌先で唇の内側をゆっくり一周。右回り10回、左回り10回。だるくなるのが正常。'],
+ ['舌の出し入れ・上下左右','60秒','舌をまっすぐ思い切り出す→引く×10。上・下・左・右へ伸ばす×各5。舌筋を起こす。'],
+ ['パタカラ','60秒','「パ・タ・カ・ラ」を1音ずつ区切って8回→続けて速く8回。唇・舌先・舌奥・舌の弾きを順に使う。'],
+ ['リップロール','40秒','唇を軽く閉じて息を出し「ブルルル」。唇の力を抜くのがコツ。音程を上下させる。'],
+ ['あくび＆のど開け','30秒','あくびの形で喉を広げ、そのまま「ハー」と息を出す。喉を締めて話す癖が取れる。'],
+ ['腹式のロングトーン','60秒','鼻から4拍吸って、「あー」で12拍かけて吐く。声量を上げず、一定のまま。3回。'],
+ ['母音の形状記憶','60秒','鏡を見て「あ・い・う・え・お」を各3秒、口の形を大きく作って止める。声は小さくてよい。']
+];
+const PROGRAM=[
+ {t:'第1週：土台づくり',n:'速さは一切追わない。口と舌を起こし、母音の形を固める週。',steps:[
+  ['顔と舌のストレッチ',60,'warm','ギュッ⇔パッ体操＋舌回し'],
+  ['腹式のロングトーン',60,'warm','「あー」で12拍。声量は一定に'],
+  ['母音の形状記憶',60,'vowel','鏡であいうえおを各3秒ずつ大きく'],
+  ['五十音の拍読み BPM70',180,'gojuon','ア〜パ行を1音ずつ。正確さだけを見る'],
+  ['弱点の行を集中',120,'gojuon','登録した行を、5音×往復でゆっくり'],
+  ['早口言葉 初級',120,'tw','言い切れる速さで3回連続'],
+  ['課題文を音読',60,'rec','短文1本。速く読まない']]},
+ {t:'第2週：子音の精度',n:'子音を立てる週。パタカラと弱点行を増やし、母音法を短文で入れる。',steps:[
+  ['顔と舌のストレッチ',60,'warm','舌の出し入れ＋ぶくぶく体操'],
+  ['パタカラ＋リップロール',60,'warm','区切って8回→速く8回'],
+  ['母音法（短文）',120,'vowel','母音だけで3回→元の文をゆっくり1回'],
+  ['五十音の拍読み BPM85',150,'gojuon','濁音・半濁音も通す'],
+  ['弱点の行を集中',150,'gojuon','口の形の説明を読みながら'],
+  ['早口言葉 初級→中級',120,'tw','初級が3回連続で通れば中級へ'],
+  ['課題文を録音',60,'rec','280字/分を目標に']]},
+ {t:'第3週：速度と拗音',n:'速さを上げる週。崩れる限界点を見つけて、その一歩下で反復する。',steps:[
+  ['ウォームアップ一式',60,'warm','好きな3つを20秒ずつ'],
+  ['母音法（長文）',120,'vowel','課題文まるごと母音で'],
+  ['拗音の拍読み',120,'gojuon','キャ〜ピャ行。2音に割れないように'],
+  ['五十音 BPM100',120,'gojuon','噛んだらBPMを10下げる'],
+  ['弱点の行を高速で',120,'gojuon','正確に言える最高速で30秒×2'],
+  ['早口言葉 中級',150,'tw','3題クリアを目標に'],
+  ['外郎売（前半）',60,'uiro','1段ずつ、意味の切れ目で息継ぎ']]},
+ {t:'第4週：実践',n:'教材を文章に移す週。録音して自分の耳で確認するのが中心。',steps:[
+  ['ウォームアップ一式',60,'warm','舌が回る感覚が出るまで'],
+  ['母音法→通常読み',90,'vowel','本番前のルーティンとして固定する'],
+  ['弱点の行を確認',90,'gojuon','1週目より回るか確かめる'],
+  ['外郎売（言い立て）',180,'uiro','「あわや喉」からの言い立てを通す'],
+  ['早口言葉 上級',120,'tw','噛んでも止まらず言い切る練習'],
+  ['1分の音読を録音',90,'rec','字/分を記録。300〜350字/分へ'],
+  ['録音を聞き返す',60,'rec','チェックポイント5つで自己採点']]}
+];
+const TW=[
+ [1,'タ行','生麦生米生卵','なまむぎ なまごめ なまたまご'],
+ [1,'カ行','隣の客はよく柿食う客だ','となりのきゃくは よくかきくうきゃくだ'],
+ [1,'カ行','赤巻紙青巻紙黄巻紙','あかまきがみ あおまきがみ きまきがみ'],
+ [1,'ハ行','坊主が屏風に上手に坊主の絵を描いた','ぼうずが びょうぶに じょうずに ぼうずのえをかいた'],
+ [1,'カ行','この釘は引き抜きにくい釘だ','このくぎは ひきぬきにくいくぎだ'],
+ [1,'シャ行','新進シャンソン歌手、新春シャンソンショー','しんしんしゃんそんかしゅ しんしゅんしゃんそんしょー'],
+ [1,'キャ行','東京特許許可局','とうきょう とっきょ きょかきょく'],
+ [1,'ナ行','庭には二羽、裏庭には二羽、鶏がいる','にわにはにわ うらにわにはにわ にわとりがいる'],
+ [1,'ラ行','李も桃も桃のうち','すもももももも もものうち'],
+ [1,'バ行','バスガス爆発、ブスバスガイド','ばすがすばくはつ ぶすばすがいど'],
+ [2,'サ行','青は藍より出でて藍より青し','あおはあいよりいでて あいよりあおし'],
+ [2,'シャ行','書写山の社僧正','しょしゃざんの しゃそうじょう'],
+ [2,'タ行','摘蓼、摘豆、摘山椒','つみたで つみまめ つみざんしょう'],
+ [2,'カ行','親も嘉兵衛、子も嘉兵衛、親かへい子かへい、子かへい親かへい','おやもかへえ こもかへえ おやかへい こかへい こかへい おやかへい'],
+ [2,'カ行','高架橋の下の歩道橋','こうかきょうのしたの ほどうきょう'],
+ [2,'マ行','右目も左目も、両目良い目','みぎめもひだりめも りょうめよいめ'],
+ [2,'ナ行','魚屋の美人の女将の店の生魚','さかなやのびじんのおかみのみせの なまざかな'],
+ [2,'ラ行','流流離離、瑠璃も玻璃も照らせば光る','るるりり るりもはりも てらせばひかる'],
+ [2,'サ行','すし食いし、すし食いし、すし食いし','すしくいし すしくいし すしくいし'],
+ [2,'チャ行','中小商工業振興会議','ちゅうしょう しょうこうぎょう しんこうかいぎ'],
+ [2,'ヒャ行','百舌鳥、百舌鳥、百羽の百舌鳥','もず もず ひゃっぱのもず'],
+ [3,'ジャ行','繻子、緋繻子、繻子、繻珍','しゅす ひじゅす しゅす しゅちん'],
+ [3,'タ行','京の生鱈、奈良生まな鰹、ちょっと四五貫目','きょうのなまだら ならなままながつお ちょっとしごかんめ'],
+ [3,'バ行','武具馬具武具馬具三武具馬具、合わせて武具馬具六武具馬具','ぶぐばぐぶぐばぐみぶぐばぐ あわせてぶぐばぐむぶぐばぐ'],
+ [3,'ピャ行','蛙ぴょこぴょこ三ぴょこぴょこ、合わせてぴょこぴょこ六ぴょこぴょこ','かわずぴょこぴょこみぴょこぴょこ あわせてぴょこぴょこむぴょこぴょこ'],
+ [3,'ナ行','日本語の日本的な日本一の日本論','にほんごの にほんてきな にほんいちの にほんろん'],
+ [3,'カ行','菊栗菊栗三菊栗、合わせて菊栗六菊栗','きくくりきくくりみきくくり あわせてきくくりむきくくり'],
+ [3,'タ行','この竹垣に竹立てかけたのは、竹立てかけたかったから竹立てかけた','このたけがきに たけたてかけたのは たけたてかけたかったから たけたてかけた'],
+ [3,'キャ行','空虚な九州空港の究極高級航空機','くうきょなきゅうしゅうくうこうの きゅうきょくこうきゅうこうくうき'],
+ [3,'ラ行','老若男女、若干、入道、流鏑馬','ろうにゃくなんにょ じゃっかん にゅうどう やぶさめ'],
+ [3,'シャ行','社長、新車で視察、視察で新車','しゃちょう しんしゃでしさつ しさつでしんしゃ'],
+ [3,'ガ行','画家が書いた絵画か、画家でないが書いた絵画か','がかがかいたかいがか がかでないががかいたかいがか']
+];
+const UIRO=[
+ ['口上','拙者親方と申すは、お立ち会いの内に、御存知のお方も御座りましょうが、御江戸を発って二十里上方、相州小田原、一色町をお過ぎなされて、青物町を登りへお出でなさるれば、欄干橋虎屋藤右衛門、只今は剃髪致して、円斎と名乗りまする。'],
+ ['由来','元朝より大晦日まで、お手に入れまするこの薬は、昔、ちんの国の唐人、外郎という人、わが朝へ来朝し、帝へ参内の折から、この薬を深く込め置き、用ゆる時は一粒ずつ、冠の隙間より取り出す。依ってその名を帝より、「とうちんこう」と賜る。'],
+ ['偽物','只今はこの薬、殊の外、世上に広まり、方々に偽看板を出し、イヤ、小田原の、灰俵の、さん俵の、炭俵のと、色々に申せども、平仮名をもって「ういろう」と記せしは、親方円斎ばかり。'],
+ ['道案内','もしや、お立ち会いの内に、熱海か塔ノ沢へ、湯治にお出でなさるるか、または、伊勢御参宮の折からは、必ず門違いなされまするな。お登りならば右の方、お下りなれば左側、八方が八棟、表が三棟玉堂造り、破風には菊に桐の薹の御紋を御赦免あって、系図正しき薬でござる。'],
+ ['効能','イヤ、最前の文ほど、ご存知のないお方には、正真の胡椒の丸呑み、白河夜船。さらば一粒食べかけて、その気味合いをお目にかけましょう。先ず、この薬をかように一粒舌の上に乗せまして、腹内へ納めますると、イヤどうも言えぬは、胃、心、肺、肝がすこやかになりて、薫風喉より来たり、口中微涼を生ずるが如し。魚鳥、茸、麺類の食い合わせ、その他、万病速効あること神の如し。'],
+ ['言い立て①','さて、この薬、第一の奇妙には、舌のまわることが、銭ごまがはだしで逃げる。ひょっと舌がまわり出すと、矢も盾もたまらぬじゃ。'],
+ ['言い立て②','そりゃそりゃ、そらそりゃ、まわって来たわ、まわって来るわ。あわや喉、さたらな舌に、かげさたは歯音、はまの二つは唇の軽重、開合さわやかに、あかさたな、はまやらわ、おこそとの、ほもよろを。'],
+ ['言い立て③','一つへぎへぎに、へぎほしはじかみ、盆豆、盆米、盆ごぼう。摘蓼、摘豆、摘山椒。書写山の社僧正。小米の生噛み、小米の生噛み、こん小米の小生噛み。'],
+ ['言い立て④','繻子、緋繻子、繻子、繻珍。親も嘉兵衛、子も嘉兵衛、親かへい子かへい、子かへい親かへい。古栗の木の古切口。'],
+ ['言い立て⑤','雨合羽か、番合羽か。貴様の脚絆も革脚絆、我等の脚絆も革脚絴。しっかわ袴のしっ綻びを、三針はりなが、ちょと縫うて、ぬうて、ちょとぶん出せ。'],
+ ['言い立て⑥','京の生鱈、奈良生まな鰹、ちょと四五貫目。お茶立ちょ、茶立ちょ、ちゃっと立ちょ茶立ちょ。青竹茶筅でお茶ちゃっと立ちゃ。'],
+ ['言い立て⑦','来るは来るは何が来る。高野の山のおこけら小僧。狸百匹、箸百膳、天目百杯、棒八百本。'],
+ ['結び','武具、馬具、武具馬具、三武具馬具、合わせて武具馬具、六武具馬具。菊、栗、菊栗、三菊栗、合わせて菊栗、六菊栗。麦、ごみ、麦ごみ、三麦ごみ、合わせて麦ごみ、六麦ごみ。あの長押の長薙刀は、誰が長薙刀ぞ。'],
+ ['売り口上','いかなも、とんと、ついでに、お求めなされ、一貫ばかりは、お負けなされまするぞ。買うた、買うた、ほんに買うた、ほんに買うた。']
+];
+const TEXTS=[
+ ['短文：天気予報','きょうは にほんかいがわを ちゅうしんに あめや ゆきが ふるでしょう。ごごからは かぜが つよまり、やまぞいでは ふぶくところも あるみこみです。'],
+ ['短文：ニュース読み','つぎは けいざいの はなしです。せんげつの しょうひしゃぶっかしすうは、まえのとしの おなじつきと くらべて にてんさんぱーせんと じょうしょうしました。'],
+ ['長文：自己紹介','はじめまして。きょうは おじかんを いただき ありがとうございます。わたしは ふだん、しゃしんを とることと、おんがくを きくことが すきです。はなすことは あまり とくいでは ありませんが、あいてに ちゃんと とどく こえで はなせるように、まいにち すこしずつ れんしゅうしています。よろしく おねがいします。'],
+ ['長文：五十音づくし','あめあがりの あさ、かわらで かえるが なき、さくらの したで すずめが さわぎ、たんぼの たいこが とおくで なり、なつの においが のこる。はたけの ひまわりが ふくらみ、まどべの むしが めざめ、やまの ゆうひが よこに ながれ、らんぷの あかりが ゆれる。'],
+ ['外郎売：言い立て','あわやのど、さたらなしたに、かげさたは はおん、はまの ふたつは くちびるの けいじゅう、かいごう さわやかに、あかさたな、はまやらわ、おこそとの、ほもよろを。']
+];
+const DIAG=[
+ ['「ら」「り」「る」が「だ」っぽくなる、または巻きすぎる','ラ行'],
+ ['サ行で息が漏れる／「し」がはっきりしない','サ行'],
+ ['「きゃ・しゅ・ちょ」などが2音に割れる','リャ行'],
+ ['「た・て・と」がこもる、ラ行と混ざる','タ行'],
+ ['「ぱ・ば・ま」で唇の閉じが弱い感じがする','パ行'],
+ ['語尾が消えて「え？」と聞き返される','ア行'],
+ ['「か・き・く」で喉が詰まる感じがする','カ行'],
+ ['長く話すと息が足りなくなる','ハ行'],
+ ['早口になって言葉がすべる','ア行']
+];
+
+/* ---------- 共通 ---------- */
+let AC=null;
+function beep(f,d,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext);const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(v||.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.07));o.start();o.stop(AC.currentTime+(d||.08))}catch(e){}}
+function tab(n){$$('#tabs button').forEach(b=>b.classList.toggle('cur',b.dataset.t===n));$$('main section').forEach(s=>s.hidden=s.id!==n);scrollTo({top:0,behavior:'smooth'})}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+
+/* ---------- ペーサー ---------- */
+let pc={on:false,bpm:S.bpm||80,beat:0,tid:0,cb:null};
+function pcRender(){$('#pcBpm').textContent=pc.bpm;$('#pcBtn').textContent=pc.on?'■':'▶'}
+function pcTick(){const d=$('#pcDots').children;[...d].forEach((x,i)=>x.classList.toggle('on',i===pc.beat%4));beep(pc.beat%4===0?1200:880,.05,.12);if(pc.cb)pc.cb(pc.beat);pc.beat++}
+function pcStart(){if(pc.on)return;pc.on=true;pc.beat=0;pcTick();pc.tid=setInterval(pcTick,60000/pc.bpm);pcRender()}
+function pcStop(){pc.on=false;clearInterval(pc.tid);[...$('#pcDots').children].forEach(x=>x.classList.remove('on'));pcRender()}
+$('#pcBtn').onclick=()=>pc.on?pcStop():pcStart();
+$('#pcUp').onclick=()=>{pc.bpm=Math.min(200,pc.bpm+5);S.bpm=pc.bpm;save();if(pc.on){pcStop();pcStart()}pcRender()};
+$('#pcDn').onclick=()=>{pc.bpm=Math.max(40,pc.bpm-5);S.bpm=pc.bpm;save();if(pc.on){pcStop();pcStart()}pcRender()};
+
+/* ---------- 今日のメニュー ---------- */
+function weekNo(){if(S.week)return S.week;const d=Math.floor((Date.now()-new Date(S.start).getTime())/864e5);return Math.min(4,Math.max(1,Math.floor(d/7)+1))}
+let T={i:0,left:0,run:false,tid:0};
+function prog(){return PROGRAM[weekNo()-1]}
+function stepsOf(){const p=prog(),w=S.weak.length?S.weak.join('・'):'（弱点未登録）';return p.steps.map(s=>[s[0],s[1],s[2],s[3].replace('登録した行',w).replace('弱点の行',w)])}
+function drawSteps(){const box=$('#steps');box.textContent='';const d=day();stepsOf().forEach((s,i)=>{
+ const n=el('div','step'+(i===T.i?' cur':'')+(d.steps.includes(i)?' done':''));
+ n.append(el('div','no',d.steps.includes(i)?'✓':String(i+1)));
+ const bd=el('div','bd');const h=el('div',null,s[0]);h.style.fontWeight='700';bd.append(h);
+ const p=el('p',null,s[3]);bd.append(p);
+ const go=el('button','btn gh','ツールを開く');go.style.cssText='margin-top:8px;padding:5px 12px;min-height:34px;font-size:13px';go.onclick=()=>tab(s[2]);bd.append(go);
+ n.append(bd);n.append(el('div','sec mono',s[1]+'秒'));
+ n.onclick=e=>{if(e.target.tagName!=='BUTTON'){T.i=i;tStop();tSet()}};
+ box.append(n)})}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tSet(){const s=stepsOf()[T.i];T.left=s[1];$('#tName').textContent=(T.i+1)+'. '+s[0];$('#tTime').textContent=fmt(T.left);$('#tBar').style.width='0%';drawSteps()}
+function tStop(){T.run=false;clearInterval(T.tid);$('#tStart').textContent='スタート'}
+function tStart(){if(T.run)return tStop();T.run=true;$('#tStart').textContent='一時停止';beep(880,.08);
+ T.tid=setInterval(()=>{T.left--;const tot=stepsOf()[T.i][1];$('#tTime').textContent=fmt(Math.max(0,T.left));$('#tBar').style.width=(100*(tot-T.left)/tot)+'%';
+  const d=day();d.sec++;if(d.sec%15===0){save();$('#todayMin').textContent=Math.round(d.sec/60)}
+  if(T.left<=0){tStop();beep(1400,.3,.25);setTimeout(()=>beep(1800,.3,.25),320);const dd=day();if(!dd.steps.includes(T.i))dd.steps.push(T.i);save();
+   if(T.i<stepsOf().length-1){T.i++;tSet();setTimeout(tStart,1200)}else{tSet();$('#tDoneMsg').textContent='全ステップ終了。おつかれさま。'}}},1000)}
+$('#tStart').onclick=tStart;
+$('#tSkip').onclick=()=>{const d=day();if(!d.steps.includes(T.i))d.steps.push(T.i);save();tStop();T.i=Math.min(stepsOf().length-1,T.i+1);tSet()};
+$('#tReset').onclick=()=>{tStop();T.i=0;tSet()};
+$('#tDone').onclick=()=>{const d=day();if(d.sec<60)d.sec=600;save();stats();$('#tDoneMsg').textContent='記録しました（'+Math.round(d.sec/60)+'分）'};
+
+/* ---------- ウォームアップ ---------- */
+function drawWarm(){const g=$('#warmGrid');WARM.forEach(w=>{const c=el('div','card');c.style.margin='0';
+ const h=el('h4',null,w[0]);c.append(h);c.append(el('span','tag',w[1]));
+ const p=el('p',null,w[2]);p.style.cssText='font-size:14px;color:var(--mute);margin:8px 0 10px';c.append(p);
+ const t=el('div','mono');t.style.cssText='font:900 26px/1 "Zen Kaku Gothic New"';t.textContent=w[1].replace('秒','');c.append(t);
+ const b=el('button','btn gh','タイマー');b.style.cssText='margin-top:8px;padding:6px 14px;min-height:36px;font-size:14px';
+ let left=parseInt(w[1]),id=0;b.onclick=()=>{if(id){clearInterval(id);id=0;b.textContent='タイマー';left=parseInt(w[1]);t.textContent=left;return}
+  b.textContent='停止';id=setInterval(()=>{left--;t.textContent=left;const d=day();d.sec++;if(left<=0){clearInterval(id);id=0;b.textContent='タイマー';left=parseInt(w[1]);t.textContent=left;beep(1400,.3,.25);save()}},1000)};
+ c.append(b);g.append(c)})}
+
+/* ---------- 五十音 ---------- */
+let gRow='ア行',gMode=0;
+function drawRowSel(){const b=$('#rowSel');b.textContent='';(gMode===2?YOU:MAIN).forEach(r=>{const x=el('button',(r===gRow?'cur ':'')+(S.weak.includes(r)?'weak':''),r);
+ x.onclick=()=>{gRow=r;drawRowSel();drawGTable()};b.append(x)})}
+function drawGTable(){const t=$('#gTable');t.textContent='';(ROWS[gRow]||[]).forEach(k=>{const b=el('button',k?'':'nul',k||'−');t.append(b)});
+ $('#gHint').textContent='';const h=el('h4',null,gRow+'の口と舌');$('#gHint').append(h);const p=el('p',null,ROWHINT[gRow]||'');p.style.margin='0';$('#gHint').append(p);
+ $('#gMode').textContent='表示：'+['清音','濁音・半濁音','拗音'][gMode]}
+$('#gMode').onclick=()=>{gMode=(gMode+1)%3;const list=gMode===2?YOU:gMode===1?['ガ行','ザ行','ダ行','バ行','パ行']:['ア行','カ行','サ行','タ行','ナ行','ハ行','マ行','ヤ行','ラ行','ワ行'];
+ const b=$('#rowSel');b.textContent='';list.forEach(r=>{const x=el('button',(r===gRow?'cur ':'')+(S.weak.includes(r)?'weak':''),r);x.onclick=()=>{gRow=r;$$('#rowSel button').forEach(y=>y.classList.remove('cur'));x.classList.add('cur');drawGTable()};b.append(x)});
+ if(!list.includes(gRow)){gRow=list[0];b.firstChild.classList.add('cur')}drawGTable()};
+$('#gRun').onclick=()=>{const ks=(ROWS[gRow]||[]).filter(Boolean);let i=0;pcStop();
+ pc.cb=()=>{const bs=$$('#gTable button');bs.forEach(b=>b.classList.remove('on'));const k=ks[i%ks.length];bs.forEach(b=>{if(b.textContent===k)b.classList.add('on')});i++;
+  if(i>ks.length*4){pcStop();pc.cb=null;bs.forEach(b=>b.classList.remove('on'))}};
+ pcStart()};
+
+/* ---------- 母音法 ---------- */
+const VM={};
+'あかさたなはまやらわがざだばぱ'.split('').forEach(c=>VM[c]='あ');
+'いきしちにひみりぎじぢびぴ'.split('').forEach(c=>VM[c]='い');
+'うくすつぬふむゆるぐずづぶぷ'.split('').forEach(c=>VM[c]='う');
+'えけせてねへめれげぜでべぺ'.split('').forEach(c=>VM[c]='え');
+'おこそとのほもよろをごぞどぼぽ'.split('').forEach(c=>VM[c]='お');
+const SMALL={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','ゃ':'あ','ゅ':'う','ょ':'お','ゎ':'あ'};
+function toKana(s){return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
+function toVowel(s){const a=toKana(s).split('');const o=[];
+ for(const c of a){
+  if(SMALL[c]){for(let i=o.length-1;i>=0;i--){if('あいうえお'.includes(o[i])){o[i]=SMALL[c];break}}continue}
+  if(c==='ー'||c==='〜'){for(let i=o.length-1;i>=0;i--){if('あいうえお'.includes(o[i])){o.push(o[i]);break}}continue}
+  if(c==='ん'){o.push('ん');continue}
+  if(c==='っ'){o.push('っ');continue}
+  if(VM[c]){o.push(VM[c]);continue}
+  if('、。 　!?！？'.includes(c)){o.push(' ')}
+ }
+ return o.join('')}
+$('#vGo').onclick=()=>{const v=toVowel($('#vIn').value);$('#vOut').textContent='';$('#vOut').append(el('small',null,'母音'));$('#vOut').append(document.createTextNode(v||'（かなで入力してください）'))};
+function fillSelects(){const a=$('#vPre'),b=$('#rcPre');a.textContent='';b.textContent='';
+ a.append(el('option',null,'課題文を選ぶ…'));
+ TEXTS.forEach((t,i)=>{const o=el('option',null,t[0]);o.value=i;a.append(o);const o2=el('option',null,t[0]);o2.value=i;b.append(o2)});
+ a.onchange=()=>{if(a.value){$('#vIn').value=TEXTS[a.value][1];$('#vGo').click()}};
+ b.onchange=()=>{const t=TEXTS[b.value];$('#rcText').textContent=t[1];const n=t[1].replace(/[\s、。]/g,'').length;$('#rcLen').textContent=n+'字';rc.n=n};
+ b.value=0;b.onchange()}
+
+/* ---------- 早口言葉 ---------- */
+let tw={cur:null,ok:0};
+function twPool(){const lv=+$('#twLv').value,tg=$('#twTag').value,wk=$('#twWeak').checked;
+ return TW.filter(t=>(!lv||t[0]===lv)&&(!tg||t[1]===tg)&&(!wk||!S.weak.length||S.weak.includes(t[1])))}
+function twPick(){const p=twPool();if(!p.length){$('#twText').textContent='条件に合うお題がありません';return}
+ const un=p.filter(t=>!(S.tw[t[2]]>=3));const pool=un.length?un:p;tw.cur=pool[Math.floor(Math.random()*pool.length)];tw.ok=0;twRender()}
+function twRender(){const t=tw.cur;if(!t)return;$('#twText').textContent=t[2];
+ $('#twKana').textContent=t[3]+'　／　'+['','初級','中級','上級'][t[0]]+'・'+t[1]+'　／　母音：'+toVowel(t[3]);
+ [...$('#twDots').children].forEach((d,i)=>d.classList.toggle('on',i<tw.ok));
+ const done=S.tw[t[2]]||0;$('#twMsg').textContent=done>=3?'クリア済み':done?'連続'+done:'';
+ const l=$('#twList');l.textContent='';twPool().forEach(x=>{const s=el('span',null,x[2]+(S.tw[x[2]]>=3?' ✓':''));
+  s.style.cssText='display:block;cursor:pointer;color:'+(S.tw[x[2]]>=3?'var(--ok)':'var(--ink)');s.onclick=()=>{tw.cur=x;tw.ok=0;twRender()};l.append(s)});
+ $('#twCount').textContent=twPool().filter(x=>!(S.tw[x[2]]>=3)).length+' / '+twPool().length}
+$('#twOk').onclick=()=>{if(!tw.cur)return;tw.ok++;beep(1200,.1);if(tw.ok>=3){S.tw[tw.cur[2]]=3;const d=day();d.tw=(d.tw||0)+1;save();stats();$('#twMsg').textContent='クリア！次のお題へ';setTimeout(twPick,900)}else{S.tw[tw.cur[2]]=tw.ok;save()}twRender()};
+$('#twNg').onclick=()=>{tw.ok=0;S.tw[tw.cur[2]]=0;save();beep(300,.15);twRender();$('#twMsg').textContent='速さを落として、もう一度'};
+$('#twNext').onclick=twPick;
+['twLv','twTag','twWeak'].forEach(i=>$('#'+i).onchange=twPick);
+
+/* ---------- 外郎売 ---------- */
+function drawUiro(){const b=$('#uiroBox');b.textContent='';UIRO.forEach((u,i)=>{const s=el('div','seg'+(S.uiro.includes(i)?' done':''));
+ s.append(el('b',null,u[0]+(S.uiro.includes(i)?' ✓':'')));s.append(el('p',null,u[1]));
+ s.onclick=()=>{const k=S.uiro.indexOf(i);if(k<0)S.uiro.push(i);else S.uiro.splice(k,1);save();drawUiro()};b.append(s)})}
+$('#uiroReset').onclick=()=>{S.uiro=[];save();drawUiro()};
+
+/* ---------- 録音 ---------- */
+let rc={on:false,t0:0,tid:0,mr:null,n:0,chunks:[]};
+$('#rcBtn').onclick=async()=>{
+ if(rc.on){rc.on=false;clearInterval(rc.tid);$('#rcBtn').textContent='録音開始';try{rc.mr&&rc.mr.state!=='inactive'&&rc.mr.stop()}catch(e){}
+  const sec=(Date.now()-rc.t0)/1000;const cpm=Math.round(rc.n/sec*60);
+  $('#rcRes').textContent=sec.toFixed(1)+'秒 → '+cpm+' 字/分'+(cpm>370?'（速い。落として正確さを）':cpm<250?'（ゆっくり。まずは正確さ優先でOK）':'（良いペース）');
+  const d=day();d.sec+=Math.round(sec);save();stats();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rc.chunks=[];rc.mr=new MediaRecorder(st);
+  rc.mr.ondataavailable=e=>rc.chunks.push(e.data);
+  rc.mr.onstop=()=>{const b=new Blob(rc.chunks,{type:rc.mr.mimeType});const a=$('#rcAudio');a.src=URL.createObjectURL(b);a.style.display='block';st.getTracks().forEach(t=>t.stop())};
+  rc.mr.start();$('#rcErr').textContent=''}catch(e){$('#rcErr').textContent='マイクが使えません（'+e.name+'）。タイマーとして字/分の測定だけ行います。'}
+ rc.on=true;rc.t0=Date.now();$('#rcBtn').textContent='停止';$('#rcRes').textContent='';
+ rc.tid=setInterval(()=>$('#rcTime').textContent=((Date.now()-rc.t0)/1000).toFixed(1),100)};
+
+/* ---------- 記録 ---------- */
+function streak(){let n=0,d=new Date();for(;;){const k=d.toLocaleDateString('sv-SE');const x=S.days[k];if(x&&x.sec>=60)n++;else if(n||k!==today())break;else{}d.setDate(d.getDate()-1);if(n>900)break}return n}
+function stats(){const tot=Object.values(S.days).reduce((a,b)=>a+(b.sec||0),0);
+ $('#sStreak').textContent=streak()+'日';$('#sStreak2').textContent=streak();
+ $('#sTotal').textContent=Math.round(tot/60)+'分';$('#sWeek').textContent='第'+weekNo()+'週';
+ $('#sTw').textContent=Object.values(S.tw).filter(v=>v>=3).length;
+ $('#todayMin').textContent=Math.round(day().sec/60);
+ $('#weekTitle').textContent=prog().t+'｜'+prog().n;
+ drawHeat();drawHist()}
+function drawHeat(){const h=$('#heat');h.textContent='';const d=new Date();d.setDate(d.getDate()-(d.getDay()||7)+1-77);
+ for(let i=0;i<84;i++){const k=d.toLocaleDateString('sv-SE');const s=(S.days[k]||{}).sec||0;
+  const c=s>=600?'l3':s>=300?'l2':s>=60?'l1':'';const n=el('i',c);n.title=k+' '+Math.round(s/60)+'分';h.append(n);d.setDate(d.getDate()+1)}}
+function drawHist(){const b=$('#hist');b.textContent='';Object.keys(S.days).sort().reverse().slice(0,30).forEach(k=>{const x=S.days[k];const r=el('tr');
+ [k,Math.round(x.sec/60),(x.steps||[]).length+'/7',x.tw||0].forEach(v=>r.append(el('td',null,String(v))));b.append(r)})}
+function drawWeak(){const b=$('#weakSel');b.textContent='';[...MAIN,...YOU].forEach(r=>{const x=el('button',S.weak.includes(r)?'cur weak':'',r);
+ x.onclick=()=>{const i=S.weak.indexOf(r);if(i<0)S.weak.push(r);else S.weak.splice(i,1);save();drawWeak();drawRowSel();drawSteps();twRender()};b.append(x)})}
+function drawDiag(){const b=$('#diagBox');b.textContent='';DIAG.forEach((d,i)=>{const l=el('label','row');l.style.cssText='gap:7px;align-items:flex-start;margin:4px 0;font-size:14px';
+ const c=document.createElement('input');c.type='checkbox';c.dataset.row=d[1];l.append(c);l.append(el('span',null,d[0]));b.append(l)});
+ b.onchange=()=>{const rows=[...new Set($$('#diagBox input:checked').map(c=>c.dataset.row))];
+  $('#diagRes').textContent=rows.length?'重点的に鍛える行：'+rows.join('・')+'（弱点に登録しました）':'';
+  rows.forEach(r=>{if(!S.weak.includes(r))S.weak.push(r)});save();drawWeak();drawRowSel();drawSteps()}}
+function drawProg(){const b=$('#progTbl');b.textContent='';PROGRAM.forEach((p,i)=>{const r=el('tr');const a=el('th',null,p.t);a.style.whiteSpace='nowrap';r.append(a);r.append(el('td',null,p.n));b.append(r)})}
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(S));a.download='katsuzetsu-'+today()+'.json';a.click()};
+$('#imp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=()=>{const f=new FileReader();f.onload=()=>{try{Object.assign(S,JSON.parse(f.result));save();location.reload()}catch(e){alert('読み込めませんでした')}};f.readAsText(i.files[0])};i.click()};
+$('#clr').onclick=()=>{if(confirm('すべての記録を消します。よろしいですか？')){localStorage.removeItem(KEY);location.reload()}};
+
+/* ---------- 起動 ---------- */
+pc.bpm=S.bpm||80;pcRender();
+[...new Set(TW.map(t=>t[1]))].forEach(t=>{const o=el('option',null,t);o.value=t;$('#twTag').append(o)});
+fillSelects();drawWarm();drawRowSel();drawGTable();drawSteps();tSet();drawUiro();drawWeak();drawDiag();drawProg();twPick();stats();
+$('#vGo').click();
+</script>
+</body>
+</html>
