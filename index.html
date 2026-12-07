@@ -150,6 +150,7 @@ footer{color:var(--mute);font-size:13px;padding-block:24px;border-top:1px solid 
     <nav class="tabs" id="tabs">
       <button data-t="today" class="cur">今日のメニュー</button>
       <button data-t="warm">ウォームアップ</button>
+      <button data-t="stealth">こっそり練習</button>
       <button data-t="gojuon">五十音</button>
       <button data-t="vowel">母音法</button>
       <button data-t="tw">早口言葉</button>
@@ -184,6 +185,36 @@ footer{color:var(--mute);font-size:13px;padding-block:24px;border-top:1px solid 
   <h2>ウォームアップ</h2>
   <p class="lead">舌と口は筋肉。寝ている状態で早口言葉をやっても回らないので、先に起こす。各30〜60秒、鏡を見ながら。</p>
   <div class="grid" id="warmGrid"></div>
+</section>
+
+<section id="stealth" hidden>
+  <h2>こっそり練習（無音）</h2>
+  <p class="lead">声も息も出さずにできるメニュー。滑舌の土台は<b>舌と口輪筋の筋力</b>と<b>舌の定位置</b>なので、ここは黙ったままでも鍛えられる。授業中・電車・会議中向け。音は鳴らず、終了は画面の点滅と振動（対応端末のみ）で知らせます。</p>
+  <div class="card" style="background:light-dark(#fff6f4,#2a1a17)">
+    <h4>まずこれだけ：舌の定位置（スポット）</h4>
+    <p style="margin:0 0 6px">上の前歯のすぐ後ろ、少し膨らんだところに<b>舌先を軽く当てたまま</b>にする。口は閉じ、上下の歯は1〜2mm離してかみしめない。これが舌の正しい置き場所で、ここが崩れていると口が開きっぱなしになり、タ行・ラ行・ナ行が全部鈍る。授業中ずっとこれを維持するだけでも練習になる。</p>
+  </div>
+  <div class="grid" id="stGrid"></div>
+  <div class="card">
+    <h3 style="margin-top:0">母音あてドリル（完全無音）</h3>
+    <p style="color:var(--mute);font-size:14px;margin:0 0 12px">文を見て、<b>頭の中で母音だけに変換</b>してから答えを開く。口も舌も動かさないので完全にバレない。母音法の思考版で、口の形のイメージが固まる。</p>
+    <div class="tw" id="stQ">—</div>
+    <div class="vout" id="stA" style="display:none"><small>こたえ</small></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn acc" id="stShow">答えを見る</button>
+      <button class="btn gh" id="stNext">次の文</button>
+      <span id="stMsg" style="font-size:14px;color:var(--mute)"></span>
+    </div>
+  </div>
+  <div class="card">
+    <h4>やるときの注意</h4>
+    <ul class="tips">
+      <li>口パクの五十音だけは動きが見えるので、ノートに目を落としている時か、マスクがある時に。</li>
+      <li>舌はだるくなるのが正常。痛みが出たら止める。顎関節に違和感がある人は口を大きく開く系をやらない。</li>
+      <li>かみしめ癖がある人は、これ自体が頭痛・肩こり対策にもなる。</li>
+      <li>声を出す練習と違い、即効性はない。帰ってから<b>今日のメニュー</b>を10分やる前提の「下ごしらえ」。</li>
+    </ul>
+  </div>
 </section>
 
 <section id="gojuon" hidden>
@@ -510,6 +541,40 @@ const DIAG=[
  ['早口になって言葉がすべる','ア行']
 ];
 
+const STEALTH=[
+ ['舌をスポットに置く','ずっと',120,'上の前歯のすぐ後ろの膨らみに舌先を当てたまま保つ。口は閉じ、歯はかみしめない。舌の定位置を体に覚えさせる。'],
+ ['舌回し（口を閉じて）',"60秒",60,'唇と歯の間を舌先でゆっくり一周。右10周・左10周。外からはほぼ分からない。舌筋全体に効く。'],
+ ['頬押し','50秒',50,'舌先で右の頬を内側から5秒押す→左5秒。5往復。舌の力と左右差の矯正。'],
+ ['舌圧キープ','50秒',50,'舌全体を上あごに吸い付けて10秒キープ×5。カ行・ガ行と飲み込みの土台。'],
+ ['舌先タッピング','40秒',40,'上の前歯の裏を舌先で軽く速く連打。10回×3セット。ラ行・タ行の「弾き」の練習。'],
+ ['唇のう⇔い（微小）','40秒',40,'口を閉じたまま、小さく「う」の形と「い」の形を交互に。口輪筋。大きくやらなければ見えない。'],
+ ['ぶくぶく（小さめ）','40秒',40,'頬を少しふくらませ、空気を左右に往復させる。頬の内側から口輪筋を押す。'],
+ ['かみしめチェック','30秒',30,'奥歯が当たっていないか確認し、上下の歯を1〜2mm離す。舌はスポット。アゴの力みは滑舌の最大の敵。'],
+ ['静かな腹式呼吸','60秒',60,'鼻から4秒吸って8秒かけて吐く×5。肩を動かさない。息が続かない人はここが本丸。'],
+ ['無音の五十音・口パク','60秒',60,'声も息も出さず、口と舌だけで「あ〜ぱ行」。大きく動かすほど効く。ノートに目を落としている時に。'],
+ ['首と肩の脱力','30秒',30,'ゆっくり首を左右に倒す・回す。肩を上げて落とす×5。喉の通り道をゆるめる。']
+];
+function drawStealth(){const g=$('#stGrid');STEALTH.forEach(w=>{const c=el('div','card');c.style.margin='0';
+ c.append(el('h4',null,w[0]));c.append(el('span','tag',w[1]));
+ const p=el('p',null,w[3]);p.style.cssText='font-size:14px;color:var(--mute);margin:8px 0 10px';c.append(p);
+ const t=el('div','mono');t.style.cssText='font:900 26px/1 "Zen Kaku Gothic New"';t.textContent=w[2];c.append(t);
+ const b=el('button','btn gh','無音タイマー');b.style.cssText='margin-top:8px;padding:6px 14px;min-height:36px;font-size:14px';
+ let left=w[2],id=0;
+ b.onclick=()=>{if(id){clearInterval(id);id=0;b.textContent='無音タイマー';left=w[2];t.textContent=left;return}
+  b.textContent='停止';id=setInterval(()=>{left--;t.textContent=left;day().sec++;
+   if(left<=0){clearInterval(id);id=0;b.textContent='無音タイマー';left=w[2];t.textContent=left;save();stats();
+    try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}
+    c.animate([{background:'var(--acc)'},{background:'var(--panel)'}],{duration:900})}},1000)};
+ c.append(b);g.append(c)})}
+let stQ=null;
+function stPick(){const pool=TEXTS.map(t=>t[1]).concat(TW.map(t=>t[3]));
+ stQ=pool[Math.floor(Math.random()*pool.length)];$('#stQ').textContent=stQ;
+ $('#stA').style.display='none';$('#stShow').textContent='答えを見る';$('#stMsg').textContent=''}
+$('#stShow').onclick=()=>{const a=$('#stA');if(a.style.display==='none'){a.textContent='';a.append(el('small',null,'こたえ'));
+  a.append(document.createTextNode(toVowel(stQ)));a.style.display='block';$('#stShow').textContent='隠す';
+  const d=day();d.sec+=10;save();stats();$('#stMsg').textContent='合っていたら次へ'}else{a.style.display='none';$('#stShow').textContent='答えを見る'}};
+$('#stNext').onclick=stPick;
+
 /* ---------- 共通 ---------- */
 let AC=null;
 function beep(f,d,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext);const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(v||.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.07));o.start();o.stop(AC.currentTime+(d||.08))}catch(e){}}
@@ -672,7 +737,7 @@ $('#clr').onclick=()=>{if(confirm('すべての記録を消します。よろし
 /* ---------- 起動 ---------- */
 pc.bpm=S.bpm||80;pcRender();
 [...new Set(TW.map(t=>t[1]))].forEach(t=>{const o=el('option',null,t);o.value=t;$('#twTag').append(o)});
-fillSelects();drawWarm();drawRowSel();drawGTable();drawSteps();tSet();drawUiro();drawWeak();drawDiag();drawProg();twPick();stats();
+fillSelects();drawWarm();drawStealth();stPick();drawRowSel();drawGTable();drawSteps();tSet();drawUiro();drawWeak();drawDiag();drawProg();twPick();stats();
 $('#vGo').click();
 </script>
 </body>
